@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0a0a0f;
+    color: #f1f5f9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0f0f1a; }
+  ::-webkit-scrollbar-thumb { background: #4338ca; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+}
+
+@layer components {
+  .card {
+    @apply bg-[#0f0f1a] border border-white/5 rounded-xl;
+  }
+
+  .card-glow {
+    @apply bg-[#0f0f1a] border border-brand-500/20 rounded-xl shadow-[0_0_20px_rgba(99,102,241,0.1)];
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-white/5 hover:bg-white/10 text-white/80 hover:text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 border border-white/10;
+  }
+
+  .btn-danger {
+    @apply bg-red-600/20 hover:bg-red-600/40 text-red-400 hover:text-red-300 px-4 py-2 rounded-lg font-medium transition-all duration-200 border border-red-500/20;
+  }
+
+  .input {
+    @apply bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-white/30 focus:outline-none focus:border-brand-500 focus:bg-white/10 transition-all;
+  }
+
+  .badge-comum { @apply text-xs px-2 py-0.5 rounded-full bg-slate-500/20 text-slate-400 border border-slate-500/30; }
+  .badge-raro { @apply text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30; }
+  .badge-epico { @apply text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-400 border border-purple-500/30; }
+  .badge-lendario { @apply text-xs px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/30; }
+
+  .xp-bar {
+    @apply h-2 rounded-full bg-white/10 overflow-hidden;
+  }
+
+  .xp-fill {
+    @apply h-full rounded-full bg-gradient-to-r from-brand-600 to-purple-500 transition-all duration-700;
+  }
+
+  .stat-card {
+    @apply card p-4 flex flex-col gap-1;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/5 transition-all cursor-pointer text-sm font-medium;
+  }
+
+  .nav-item.active {
+    @apply bg-brand-600/20 text-brand-400 border border-brand-500/20;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-400 to-purple-400;
+  }
+
+  .glass {
+    @apply backdrop-blur-sm bg-white/5 border border-white/10;
+  }
+}
